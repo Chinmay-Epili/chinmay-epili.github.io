@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting — Chinmay Epili</title>
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+        var segments = path.split('/').filter(Boolean);
+        var knownRoutes = ['home', 'about', 'skills', 'projects', 'journey', 'hackathons', 'contact', 'resume'];
+        var routeIndex = -1;
+        for (var i = 0; i < segments.length; i++) {
+          if (knownRoutes.indexOf(segments[i].toLowerCase()) !== -1) {
+            routeIndex = i;
+            break;
+          }
+        }
+        if (routeIndex >= 0) {
+          var base = '/' + segments.slice(0, routeIndex).join('/');
+          if (base !== '/') base += '/';
+          var route = '/' + segments.slice(routeIndex).join('/');
+          window.location.replace(window.location.origin + base + search + '#' + route + (hash && !hash.startsWith('#/') ? hash : ''));
+        } else {
+          var fallbackBase = segments.length > 0 ? '/' + segments[0] + '/' : '/';
+          window.location.replace(window.location.origin + fallbackBase + search + '#/');
+        }
+      })();
+    </script>
+  </head>
+  <body style="background:#070910;color:#cbd5e1;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;">
+    <p>Redirecting to portfolio…</p>
+  </body>
+</html>

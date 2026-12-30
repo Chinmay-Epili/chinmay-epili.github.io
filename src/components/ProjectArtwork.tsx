@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Code2, Play } from 'lucide-react';
 import type { ProjectItem } from '../types/portfolio';
+import { PROJECT_IMAGES } from './projectImages';
 
 interface ProjectArtworkProps {
   project: ProjectItem;
@@ -94,7 +95,9 @@ export function ProjectArtwork({ project, className = '' }: ProjectArtworkProps)
     );
   }
 
-  if (!project.image || failed) {
+  const resolvedImage = PROJECT_IMAGES[project.id] ?? project.image;
+
+  if (!resolvedImage || failed) {
     return (
       <div
         className={`relative flex flex-col items-center justify-center gap-3 overflow-hidden bg-gradient-to-br from-[#0d1220] via-[#111933] to-[#17122c] p-6 text-center ${className}`}
@@ -112,7 +115,7 @@ export function ProjectArtwork({ project, className = '' }: ProjectArtworkProps)
   return (
     <div className={`relative overflow-hidden bg-[#070910] ${className}`}>
       <img
-        src={project.image}
+        src={resolvedImage}
         alt={`Visual artwork for ${project.title}`}
         referrerPolicy="no-referrer"
         loading="lazy"

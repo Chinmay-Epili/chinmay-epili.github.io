@@ -16,7 +16,7 @@ import { PROJECT_CASE_STUDIES, type CaseStudyContent } from '../data/caseStudies
 import { GITHUB_PROFILE_URL } from '../data/portfolioData';
 import type { GitHubRepo, ProjectItem } from '../types/portfolio';
 import { matchRepoToProject, sanitizeExternalUrl } from '../utils/portfolio';
-import type { RoutePath } from '../utils/router';
+import { toHashHref, type RoutePath } from '../utils/router';
 import { ProjectArtwork } from './ProjectArtwork';
 
 const CASE_STUDY_STORAGE_KEY = 'ce_portfolio_case_study_overrides_v1';
@@ -200,7 +200,7 @@ export function ProjectCaseStudyPage({
           <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-400">
             <li>
               <a
-                href="/"
+                href={toHashHref('/')}
                 onClick={(e) => handleNav(e, '/')}
                 className="transition-colors hover:text-cyan-300"
               >
@@ -212,7 +212,7 @@ export function ProjectCaseStudyPage({
             </li>
             <li>
               <a
-                href="/projects"
+                href={toHashHref('/projects')}
                 onClick={(e) => handleNav(e, '/projects')}
                 className="transition-colors hover:text-cyan-300"
               >
@@ -322,7 +322,7 @@ export function ProjectCaseStudyPage({
 
             {project.id === 'superrepelo' && (
               <a
-                href="/about#superrepelo-showcase"
+                href={toHashHref('/about')}
                 onClick={(e) => handleNav(e, '/about')}
                 className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-400/10 px-4 py-2 text-sm font-medium text-cyan-200 hover:bg-cyan-400/18"
               >
@@ -600,7 +600,7 @@ export function ProjectCaseStudyPage({
         <div className="mt-14 grid gap-4 border-t border-slate-800/80 pt-8 sm:grid-cols-2">
           {prevProject && (
             <a
-              href={`/projects/${prevProject.id}`}
+              href={toHashHref(`/projects/${prevProject.id}`)}
               onClick={(e) => handleNav(e, `/projects/${prevProject.id}`)}
               className="group glass-panel glass-panel-hover flex items-center gap-3 rounded-2xl p-5"
             >
@@ -621,7 +621,7 @@ export function ProjectCaseStudyPage({
 
           {nextProject && (
             <a
-              href={`/projects/${nextProject.id}`}
+              href={toHashHref(`/projects/${nextProject.id}`)}
               onClick={(e) => handleNav(e, `/projects/${nextProject.id}`)}
               className="group glass-panel glass-panel-hover flex items-center justify-end gap-3 rounded-2xl p-5 text-right"
             >

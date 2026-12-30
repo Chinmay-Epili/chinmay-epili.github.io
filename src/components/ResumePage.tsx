@@ -18,7 +18,7 @@ import {
 } from '../data/portfolioData';
 import type { ContactConfig, GitHubProfile, GitHubRepo, ProjectItem } from '../types/portfolio';
 import { matchRepoToProject, sanitizeContactConfig, sanitizeExternalUrl } from '../utils/portfolio';
-import type { RoutePath } from '../utils/router';
+import { toHashHref, type RoutePath } from '../utils/router';
 
 const RESUME_SUMMARY_KEY = 'ce_portfolio_resume_summary_v1';
 const CONTACT_CONFIG_KEY = 'ce_portfolio_contact_config_v1';
@@ -94,7 +94,7 @@ export function ResumePage({
         {/* Toolbar — hidden when printing */}
         <div className="print-hidden mb-6 flex flex-wrap items-center justify-between gap-3">
           <a
-            href="/"
+            href={toHashHref('/')}
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
               e.preventDefault();

@@ -38,7 +38,8 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     } catch {
       // Ignore storage access errors
     }
-    window.location.href = '/';
+    window.location.hash = '#/';
+    window.location.reload();
   };
 
   render() {

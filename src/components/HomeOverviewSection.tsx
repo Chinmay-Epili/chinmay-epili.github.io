@@ -9,7 +9,7 @@ import {
   User,
 } from 'lucide-react';
 import { INITIAL_PROJECTS } from '../data/portfolioData';
-import type { RoutePath } from '../utils/router';
+import { toHashHref, type RoutePath } from '../utils/router';
 import { ProjectArtwork } from './ProjectArtwork';
 import { SpotlightTiltCard } from './SpotlightTiltCard';
 
@@ -97,7 +97,7 @@ export function HomeOverviewSection({ onNavigate }: HomeOverviewSectionProps) {
             </h2>
           </div>
           <a
-            href="/projects"
+            href={toHashHref('/projects')}
             onClick={(e) => handleLink(e, '/projects')}
             className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 self-start text-sm font-semibold text-cyan-300 transition-colors hover:text-cyan-200 sm:self-auto"
           >
@@ -112,7 +112,7 @@ export function HomeOverviewSection({ onNavigate }: HomeOverviewSectionProps) {
             return (
               <SpotlightTiltCard key={project.id} className="rounded-2xl">
                 <motion.a
-                  href={casePath}
+                  href={toHashHref(casePath)}
                   onClick={(e) => handleLink(e, casePath)}
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -163,7 +163,7 @@ export function HomeOverviewSection({ onNavigate }: HomeOverviewSectionProps) {
               return (
                 <SpotlightTiltCard key={page.path} maxTilt={3.5} className="rounded-2xl">
                   <motion.a
-                    href={page.path}
+                    href={toHashHref(page.path)}
                     onClick={(e) => handleLink(e, page.path)}
                     initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}

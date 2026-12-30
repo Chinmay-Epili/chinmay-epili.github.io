@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-
-const BG_COSMIC_URL = '/src/assets/images/bg_hero_cosmic_1798556417025.jpg';
-const BG_PRISM_URL = '/src/assets/images/bg_pages_prism_1798556417239.jpg';
+import BG_COSMIC_URL from '../assets/images/bg_hero_cosmic_1798556417025.jpg';
+import BG_PRISM_URL from '../assets/images/bg_pages_prism_1798556417239.jpg';
 
 interface Particle {
   x: number;

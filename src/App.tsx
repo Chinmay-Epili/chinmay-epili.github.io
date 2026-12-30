@@ -34,6 +34,8 @@ import {
   extractProjectId,
   getRouteMeta,
   normalizePath,
+  readRouteFromLocation,
+  toHashHref,
   type RoutePath,
 } from './utils/router';
 
@@ -53,7 +55,9 @@ function loadProjectOverrides(): Record<string, Partial<ProjectItem>> {
 export default function App() {
   const github = useGitHub();
   const [route, setRoute] = useState<RoutePath>(() =>
-    typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/',
+    typeof window !== 'undefined'
+      ? readRouteFromLocation(window.location.pathname, window.location.hash)
+      : '/',
   );
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [projectOverrides, setProjectOverrides] = useState<
@@ -96,25 +100,25 @@ export default function App() {
 
   const navigate = useCallback((nextPath: RoutePath) => {
     const normalized = normalizePath(nextPath);
-    if (typeof window !== 'undefined' && window.location.pathname !== normalized) {
-      window.history.pushState({ route: normalized }, '', normalized);
+    const targetHash = toHashHref(normalized);
+    if (typeof window !== 'undefined' && window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
     }
     setRoute(normalized);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   useEffect(() => {
-    const handlePopState = () => {
-      setRoute(normalizePath(window.location.pathname));
+    const syncRoute = () => {
+      setRoute(readRouteFromLocation(window.location.pathname, window.location.hash));
     };
-    const handlePageShow = () => {
-      setRoute(normalizePath(window.location.pathname));
-    };
-    window.addEventListener('popstate', handlePopState);
-    window.addEventListener('pageshow', handlePageShow);
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('pageshow', syncRoute);
     return () => {
-      window.removeEventListener('popstate', handlePopState);
-      window.removeEventListener('pageshow', handlePageShow);
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('pageshow', syncRoute);
     };
   }, []);
 

@@ -18,7 +18,7 @@ import {
   matchRepoToProject,
   sanitizeExternalUrl,
 } from '../utils/portfolio';
-import type { RoutePath } from '../utils/router';
+import { toHashHref, type RoutePath } from '../utils/router';
 import { ProjectArtwork } from './ProjectArtwork';
 import { SpotlightTiltCard } from './SpotlightTiltCard';
 
@@ -264,7 +264,7 @@ export function ProjectsSection({
 
                         <h3 className="mt-2 font-display text-xl font-bold text-white transition-colors group-hover:text-cyan-200">
                           <a
-                            href={`/projects/${project.id}`}
+                            href={toHashHref(`/projects/${project.id}`)}
                             onClick={(e) => {
                               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                               e.preventDefault();
@@ -289,7 +289,7 @@ export function ProjectsSection({
                       {/* Actions */}
                       <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-800/80 pt-4 text-xs font-medium">
                         <a
-                          href={`/projects/${project.id}`}
+                          href={toHashHref(`/projects/${project.id}`)}
                           onClick={(e) => {
                             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                             e.preventDefault();
@@ -423,7 +423,7 @@ export function ProjectsSection({
                   return (
                     <div className="mt-6 flex flex-wrap items-center gap-3">
                       <a
-                        href={`/projects/${selectedProject.id}`}
+                        href={toHashHref(`/projects/${selectedProject.id}`)}
                         onClick={(e) => {
                           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                           e.preventDefault();

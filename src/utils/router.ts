@@ -85,8 +85,13 @@ const VALID_STATIC_PATHS = new Set<string>(APP_ROUTES.map((r) => r.path));
 const VALID_PROJECT_IDS = new Set<string>(INITIAL_PROJECTS.map((p) => p.id.toLowerCase()));
 
 export function normalizePath(rawPath: string): RoutePath {
-  const cleaned = (rawPath || '/').split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
-  const lower = cleaned.toLowerCase();
+  const withoutHash = (rawPath || '/').trim().replace(/^#/, '');
+  const cleaned = withoutHash.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
+  const lower = cleaned.startsWith('/') ? cleaned.toLowerCase() : `/${cleaned.toLowerCase()}`;
+
+  if (lower === '/home') {
+    return '/';
+  }
 
   if (VALID_STATIC_PATHS.has(lower)) {
     return lower as StaticRoutePath;
@@ -101,6 +106,19 @@ export function normalizePath(rawPath: string): RoutePath {
   }
 
   return '/';
+}
+
+export function toHashHref(path: RoutePath): string {
+  const normalized = normalizePath(path);
+  return `#${normalized}`;
+}
+
+export function readRouteFromLocation(pathname: string, hash: string): RoutePath {
+  const trimmedHash = (hash || '').trim();
+  if (trimmedHash.startsWith('#/')) {
+    return normalizePath(trimmedHash.slice(1));
+  }
+  return normalizePath(pathname || '/');
 }
 
 export function extractProjectId(path: RoutePath): string | null {

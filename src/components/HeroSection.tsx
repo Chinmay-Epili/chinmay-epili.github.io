@@ -5,7 +5,7 @@ import { GITHUB_PROFILE_URL } from '../data/portfolioData';
 import { HeroOrb } from './HeroOrb';
 import { MagneticButton } from './MagneticButton';
 
-import type { RoutePath } from '../utils/router';
+import { toHashHref, type RoutePath } from '../utils/router';
 
 interface HeroSectionProps {
   onNavigate?: (path: RoutePath) => void;
@@ -134,7 +134,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
             >
               <MagneticButton>
                 <a
-                  href="/projects"
+                  href={toHashHref('/projects')}
                   onClick={(e) => handleNav(e, '/projects')}
                   className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-400 px-6 py-3 text-sm font-semibold text-[#06101b] shadow-[0_10px_32px_rgba(34,211,238,0.28)] transition-transform hover:brightness-105 whitespace-nowrap shrink-0"
                 >
@@ -145,7 +145,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
 
               <MagneticButton>
                 <a
-                  href="/contact"
+                  href={toHashHref('/contact')}
                   onClick={(e) => handleNav(e, '/contact')}
                   className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-slate-600/70 bg-[#0d1220]/80 px-6 py-3 text-sm font-semibold text-slate-100 backdrop-blur-md transition-colors hover:border-violet-400/60 hover:text-violet-200 whitespace-nowrap shrink-0"
                 >

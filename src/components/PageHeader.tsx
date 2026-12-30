@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ChevronRight } from 'lucide-react';
-import type { RoutePath } from '../utils/router';
+import { toHashHref, type RoutePath } from '../utils/router';
 
 interface PageHeaderProps {
   currentLabel: string;
@@ -22,7 +22,7 @@ export function PageHeader({
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-xs text-slate-400">
           <a
-            href="/"
+            href={toHashHref('/')}
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/');

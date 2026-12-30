@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Menu, Search, X } from 'lucide-react';
-import { NAV_ROUTES, type RoutePath } from '../utils/router';
+import { NAV_ROUTES, toHashHref, type RoutePath } from '../utils/router';
 
 interface NavbarProps {
   currentRoute: RoutePath;
@@ -66,7 +66,7 @@ export function Navbar({ currentRoute, onNavigate, onOpenCommandPalette }: Navba
           >
             {/* Brand Wordmark */}
             <a
-              href="/"
+              href={toHashHref('/')}
               onClick={(e) => handleNavClick(e, '/')}
               className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-slate-50 transition-colors hover:text-cyan-300"
             >
@@ -88,7 +88,7 @@ export function Navbar({ currentRoute, onNavigate, onOpenCommandPalette }: Navba
                 return (
                   <a
                     key={route.path}
-                    href={route.path}
+                    href={toHashHref(route.path)}
                     aria-current={isActive ? 'page' : undefined}
                     onClick={(e) => handleNavClick(e, route.path)}
                     className={`relative shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${
@@ -172,7 +172,7 @@ export function Navbar({ currentRoute, onNavigate, onOpenCommandPalette }: Navba
                   return (
                     <li key={route.path}>
                       <a
-                        href={route.path}
+                        href={toHashHref(route.path)}
                         aria-current={isActive ? 'page' : undefined}
                         onClick={(e) => handleNavClick(e, route.path)}
                         className={`flex min-h-[44px] items-center justify-between rounded-xl px-4 text-base font-medium transition-colors ${
@@ -191,7 +191,7 @@ export function Navbar({ currentRoute, onNavigate, onOpenCommandPalette }: Navba
                 })}
                 <li className="mt-1 border-t border-slate-800 pt-2">
                   <a
-                    href="/resume"
+                    href={toHashHref('/resume')}
                     onClick={(e) => handleNavClick(e, '/resume')}
                     className={`flex min-h-[44px] items-center justify-between rounded-xl px-4 text-sm font-medium transition-colors ${
                       currentRoute === '/resume'

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUp, Github } from 'lucide-react';
 import { GITHUB_PROFILE_URL } from '../data/portfolioData';
-import { APP_ROUTES, type RoutePath } from '../utils/router';
+import { APP_ROUTES, toHashHref, type RoutePath } from '../utils/router';
 
 interface FooterProps {
   onNavigate: (path: RoutePath) => void;
@@ -47,7 +47,7 @@ export function Footer({ onNavigate }: FooterProps) {
               {APP_ROUTES.map((route) => (
                 <a
                   key={route.path}
-                  href={route.path}
+                  href={toHashHref(route.path)}
                   onClick={(e) => handleLink(e, route.path)}
                   className="transition-colors hover:text-cyan-200 whitespace-nowrap"
                 >

@@ -6,21 +6,35 @@ import {
   extractProjectId,
   getRouteMeta,
   normalizePath,
+  readRouteFromLocation,
+  toHashHref,
 } from './router';
 
-test('normalizePath resolves static routes, resume, and project case studies', () => {
+test('normalizePath resolves static routes, resume, /home, and project case studies', () => {
   assert.equal(normalizePath('/'), '/');
+  assert.equal(normalizePath('/home'), '/');
   assert.equal(normalizePath('/projects/'), '/projects');
   assert.equal(normalizePath('/About?ref=nav'), '/about');
   assert.equal(normalizePath('/resume'), '/resume');
   assert.equal(normalizePath('/projects/schoolfix'), '/projects/schoolfix');
   assert.equal(normalizePath('/projects/NOVA-AI/'), '/projects/nova-ai');
+  assert.equal(normalizePath('#/projects/schoolfix'), '/projects/schoolfix');
 });
 
 test('normalizePath handles unknown project slugs and unknown routes safely', () => {
   assert.equal(normalizePath('/projects/unknown-slug'), '/projects');
   assert.equal(normalizePath('/does-not-exist'), '/');
   assert.equal(normalizePath(''), '/');
+});
+
+test('toHashHref and readRouteFromLocation work for GitHub Pages root and subpath hosting', () => {
+  assert.equal(toHashHref('/'), '#/');
+  assert.equal(toHashHref('/projects'), '#/projects');
+  assert.equal(toHashHref('/projects/schoolfix'), '#/projects/schoolfix');
+  assert.equal(readRouteFromLocation('/my-repo/', '#/projects/schoolfix'), '/projects/schoolfix');
+  assert.equal(readRouteFromLocation('/my-repo/', '#/resume'), '/resume');
+  assert.equal(readRouteFromLocation('/my-repo/', ''), '/');
+  assert.equal(readRouteFromLocation('/projects', ''), '/projects');
 });
 
 test('extractProjectId and getRouteMeta return correct metadata', () => {
